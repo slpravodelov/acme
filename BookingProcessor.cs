@@ -55,6 +55,7 @@ namespace Acme.Booking.Api
             catch(Exception ex)
             {
                 _logger.LogError("Unable to subscribe to topic: {Topic}", _consumerTopic);
+                throw;
             }
 
             while (!stoppingToken.IsCancellationRequested)
