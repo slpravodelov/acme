@@ -317,3 +317,20 @@ namespace Acme.Booking.Infra.UseCases
 }
 
 #endregion
+
+// MISC
+
+public async Task ProcessStreamAsync(Stream networkStream)
+{
+    byte[] buffer = ArrayPool<byte>.Shared.Rent(100 * 1024);    
+
+    int bytesRead = await networkStream.ReadAsync(buffer, 0, buffer.Length);
+    if (bytesRead == 0) 
+    {
+        return;
+    }
+    
+    var span = new Span<byte>(buffer, 0, bytesRead);
+    ProcessChunk(span);
+}
+
